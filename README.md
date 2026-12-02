@@ -9,6 +9,12 @@ Pemain memecahkan enam pesan untuk membuka seluruh ruangan. Setelah itu Pak Mist
 | `index.html` | Enam tantangan dekripsi, petunjuk, timer, dan Buku Panduan visual |
 | `kirim.html` | Meja Tulis: pilih kata kunci, buat grid, dan hitung ciphertext secara manual |
 | `terima.html` | Kotak Pos: memeriksa ciphertext dan menampilkan surat balasan berhasil/gagal |
+| `shared.js` | Logika Playfair (grid, enkripsi, dekripsi) dan papan sandi |
+| `fx.js` | Suasana horor: senter yang mengikuti kursor, tulisan tersembunyi di dinding, kedip lampu, suara sintetis, efek mesin tik, animasi dekripsi, dan tirai antar-ruangan |
+
+## Suasana
+
+Tema visualnya rumah tua di malam hujan dan kasus orang hilang. Arahkan kursor (atau ketuk layar) untuk menyinari dinding dan menemukan coretan tersembunyi. Suara mati secara bawaan; nyalakan lewat tombol di navigasi. Semua animasi otomatis dimatikan bila perangkat memakai pengaturan "kurangi gerakan".
 
 ## Cara bermain
 

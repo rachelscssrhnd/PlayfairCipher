@@ -4,43 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumah di Jalan Misteri - Escape Room Playfair</title>
+<meta name="theme-color" content="#0a100e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="boot">
 <main>
-<nav><a href="index.html" class="on" aria-current="page">Ruang Rahasia</a><a href="kirim.html" id="deskNav">Meja Tulis 🔒</a><a href="terima.html">Kotak Pos</a><button id="pbtn" class="nv">Buku Panduan</button></nav>
-<header><h1>Rumah di Jalan Misteri</h1>
-<p class="sub">Sebuah escape room tentang pesan rahasia, pilihan sulit, dan keberanian membalas.</p></header>
+<nav><a href="index.html" class="on" aria-current="page">Ruang Rahasia</a><a href="kirim.html" id="deskNav">Meja Tulis</a><a href="terima.html">Kotak Pos</a><button id="pbtn" class="nv" type="button">Buku Panduan</button></nav>
 
-<section id="misi">
-<div class="room">
-<div class="bar"><div id="prog" role="progressbar" aria-label="Progress enam pesan" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"></div><span id="timer">Waktu 00:00</span></div>
-<div id="intro">
-<h3>Prolog: surat tanpa pengirim</h3>
-<p>Hujan mengantarmu ke sebuah rumah tua di Jalan Misteri nomor 13. Surat tanpa nama memintamu datang sebelum malam. Baru saja kamu masuk, pintu mengunci sendiri dan sebuah mesin tik mulai bergerak di ruangan gelap.</p>
-<p>Di atas kertas muncul pesan: "Aku Pak Misteri. Kunci sandi rumah ini MISTERI. Buka semua ruangan, lalu tolong kirim kabar untuk keluargaku." Dari balik dinding terdengar bunyi jam yang terus berdetak.</p>
-<p>Pecahkan enam pesan untuk membuka semua gembok. Setelah itu, Meja Tulis rahasia terbuka dan Pak Misteri akan memberikan pesan yang perlu kamu enkripsikan sendiri.</p>
+<section id="intro" class="case" aria-labelledby="judul">
+<figure class="poster paper" aria-label="Poster orang hilang: Pak Misteri">
+<i class="tape" aria-hidden="true"></i><i class="tape r" aria-hidden="true"></i>
+<p class="poster-head">Hilang</p>
+<div class="poster-photo"><svg viewBox="0 0 200 240" aria-hidden="true"><defs><radialGradient id="ph" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#77736a"/><stop offset="1" stop-color="#1b1c18"/></radialGradient></defs><rect width="200" height="240" fill="url(#ph)"/><path d="M100 46c-24 0-40 19-40 44 0 21 11 38 25 45v13c-30 5-58 20-66 50l-4 42h170l-4-42c-8-30-36-45-66-50v-13c14-7 25-24 25-45 0-25-16-44-40-44z" fill="#0d0e0b" opacity=".92"/><path d="M0 18h200M0 64h200M0 160h200" stroke="#000" stroke-opacity=".18"/></svg></div>
+<figcaption>
+<b>Pak Misteri</b>
+<span>Terakhir terlihat 13 hari lalu di Jalan Misteri No. 13, pada malam hujan.</span>
+<span>Membawa mesin tik tua.</span>
+<span>Siapa pun yang menemukannya, kirim kabar lewat kotak pos rumah itu.</span>
+</figcaption>
+</figure>
+
+<div class="prolog">
+<header>
+<h1 class="title" id="judul">Rumah di Jalan Misteri</h1>
+<p class="lede">Seorang pria hilang. Satu-satunya jejaknya adalah pesan bersandi Playfair.</p>
+</header>
+<p>Poster wajah Pak Misteri masih menempel di tiang listrik sepanjang jalan, luntur kena hujan. Malam ini sepucuk surat tanpa pengirim sampai di tanganmu. Isinya cuma alamat, Jalan Misteri nomor 13, dan satu kalimat: datang sebelum jam berhenti.</p>
+<p>Begitu kamu melangkah masuk, pintu terkunci sendiri. Di ruangan gelap, sebuah mesin tik mulai mengetik tanpa ada yang menekan tombolnya.</p>
+<div class="machine paper" id="machine">Aku Pak Misteri. Aku masih di rumah ini. Kunci sandinya MISTERI. Buka semua ruangan, lalu kabari keluargaku.</div>
+<p>Pecahkan enam pesan untuk membuka semua gembok. Setelah itu Meja Tulis rahasia terbuka, dan Pak Misteri akan menitipkan pesan yang harus kamu sandikan sendiri.</p>
 <p id="gateMessage" class="field-note" role="status" hidden></p>
-<button id="start">Mulai</button><button id="pb0" class="alt">Baca panduan</button>
-</div>
-<div id="game" hidden>
-<div id="decryptTask">
-<h3 id="rt"></h3>
-<div id="log" aria-live="polite"></div>
-<div class="pair">
-<div class="note">Kertas sandi:<b id="ct"></b></div>
-<div class="grid"><span class="sub">Grid sandi MISTERI (I = J)</span><div class="mx" id="gm"></div></div>
-</div>
-<label for="ans">Dekripsikan pesannya, lalu ketik jawaban untuk membuka gembok</label>
-<input id="ans" autocomplete="off" spellcheck="false">
-<p class="field-note">Spasi tidak perlu diketik. Jika jawaban berakhir dengan X sisipan, X boleh dihilangkan.</p>
-<button id="sub">Buka gembok</button><button id="hint" class="alt">Minta petunjuk</button><button id="pb2" class="alt">Buka panduan</button>
-<div class="hintbox" id="hb" aria-live="polite"></div><div class="err" id="fb" role="status"></div>
-</div>
+<div class="actions"><button id="start" type="button">Masuk ke rumah</button><button id="pb0" class="alt" type="button">Baca panduan</button></div>
 </div>
 </section>
 
-<dialog id="gd" aria-labelledby="gt"><h2 id="gt">Buku panduan</h2>
+<section id="game" class="game" hidden>
+<div class="room" id="room">
+<div class="bar"><div id="prog" role="progressbar" aria-label="Gembok yang sudah terbuka" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"></div><span class="timer">Waktu<b id="timer">00:00</b></span></div>
+<div id="decryptTask">
+<p class="room-k" id="rk"></p>
+<h2 id="rt"></h2>
+<p class="room-d" id="rd" aria-live="polite"></p>
+<div class="desk">
+<div class="note paper" id="note">
+<p class="note-k">Kertas dari mesin tik</p>
+<div class="pairs" id="ct" role="group" aria-label="Ciphertext, dipisah per pasangan"></div>
+<p class="note-help">Ketuk satu pasangan untuk menandai hurufnya di papan sandi.</p>
+<span class="stamp" id="stamp" aria-hidden="true" hidden>Terbuka</span>
+</div>
+<div class="board">
+<p class="board-k">Papan sandi MISTERI<span>I dan J berbagi satu tombol</span></p>
+<div class="keys" id="gm"></div>
+</div>
+</div>
+<div id="controls">
+<label for="ans">Ketik hasil dekripsi untuk membuka gembok</label>
+<input id="ans" autocomplete="off" spellcheck="false" autocapitalize="characters">
+<p class="field-note">Spasi tidak perlu diketik. X sisipan di akhir boleh dihilangkan.</p>
+<div class="actions"><button id="sub" type="button">Buka gembok</button><button id="hint" class="alt" type="button">Petunjuk langkah</button><button id="pb2" class="alt" type="button">Buka panduan</button></div>
+<div class="hintbox" id="hb" aria-live="polite"></div>
+</div>
+<div class="err" id="fb" role="status"></div>
+<div class="actions" id="after" hidden><button id="next" type="button">Masuk ke ruangan berikutnya</button></div>
+</div>
+</div>
+<aside class="journal" aria-labelledby="jt">
+<h3 id="jt">Catatan penyelidikan</h3>
+<div id="log" aria-live="polite"></div>
+</aside>
+</section>
+
+<dialog id="gd" class="paper" aria-labelledby="gt"><h2 id="gt">Buku panduan</h2>
 <h3>Cara bermain</h3>
 <ol><li>Baca pesan di tiap ruangan menggunakan grid MISTERI. Cari kata yang cocok dengan cerita.</li>
 <li>Ketik hasil dekripsi tanpa spasi, lalu tekan Buka gembok. Spasi dan tanda baca diabaikan; X sisipan di akhir boleh dihilangkan.</li>
@@ -51,9 +88,9 @@
 <p>Hapus huruf kunci yang berulang, lalu tambahkan alfabet yang belum dipakai. I dan J berbagi satu kotak. Grid contoh ini memakai kunci <b>MISTERI</b>.</p>
 <h3>2. Siapkan pesan menjadi pasangan</h3>
 <p>Ubah huruf menjadi kapital, buang spasi/tanda baca, dan ganti J dengan I. Pisahkan dua-dua dari kiri. Jika dua huruf dalam satu pasangan sama, sisipkan X di antaranya (pakai Q bila hurufnya X). Jika tinggal satu huruf, tambahkan X (atau Q bila huruf terakhir X).</p>
-<p>Contoh: <b>AKU AMAN</b> → <b>AKUAMAN</b> → <b>AK · UA · MA · NX</b>. Huruf X terakhir hanya pengisi karena jumlah huruf pesannya ganjil.</p>
+<p>Contoh: <b>AKU AMAN</b> menjadi <b>AKUAMAN</b>, lalu <b>AK UA MA NX</b>. Huruf X terakhir hanya pengisi karena jumlah huruf pesannya ganjil.</p>
 <h3>3. Pilih arah dan ikuti pasangan di grid</h3>
-<p>Warna emas menandai pasangan yang sedang dikerjakan; merah menandai hasilnya. Tekan tombol untuk melihat aturan sebaris, sekolom, dan persegi.</p>
+<p>Kuning menandai pasangan yang sedang dikerjakan; merah menandai hasilnya. Tekan tombol untuk melihat aturan sebaris, sekolom, dan persegi.</p>
 <div class="guide-controls" role="group" aria-label="Arah sandi">
 <button id="guideDec" class="alt" type="button" aria-pressed="true">Dekripsi</button>
 <button id="guideEnc" class="alt" type="button" aria-pressed="false">Enkripsi</button>
@@ -61,11 +98,11 @@
 <div class="guide-layout">
 <div>
 <div class="guide-legend"><span><i class="guide-swatch"></i>Pasangan masuk</span><span><i class="guide-swatch result"></i>Hasil</span></div>
-<div id="guideGrid" role="img" aria-label="Grid Playfair MISTERI dengan pasangan yang disorot"></div>
+<div id="guideGrid" class="keys mini" role="img" aria-label="Grid Playfair MISTERI dengan pasangan yang disorot"></div>
 </div>
 <div class="guide-work" aria-live="polite">
 <div id="guideCount" class="sub"></div>
-<div class="guide-pair"><div><div id="guideFromLabel" class="sub">Ciphertext</div><div id="guideFrom"></div></div><span aria-hidden="true">→</span><div><div id="guideToLabel" class="sub">Hasil dekripsi</div><div id="guideTo"></div></div></div>
+<div class="guide-pair"><div><div id="guideFromLabel" class="sub">Ciphertext</div><div id="guideFrom"></div></div><div><div id="guideToLabel" class="sub">Hasil dekripsi</div><div id="guideTo"></div></div></div>
 <p id="guideExplanation"></p>
 <div class="guide-controls"><button id="guidePrev" class="alt" type="button">Pasangan sebelumnya</button><button id="guideNext" type="button">Pasangan berikutnya</button></div>
 <div id="guideProgress" class="guide-result" aria-live="polite"></div>
@@ -73,14 +110,15 @@
 </div>
 <h3>4. Ingat aturan enkripsi dan dekripsi</h3>
 <ul>
-<li><b>Satu baris:</b> enkripsi geser kedua huruf satu kotak ke kanan; dekripsi geser satu kotak ke kiri. Jika melewati tepi, lanjutkan dari ujung baris yang berlawanan. Contoh: ME → IM; IM → ME.</li>
-<li><b>Satu kolom:</b> enkripsi geser ke bawah; dekripsi geser ke atas. Jika melewati tepi, lanjutkan dari ujung kolom yang berlawanan. Contoh: SH → BP; BP → SH.</li>
-<li><b>Bentuk persegi:</b> tukar kolom, tetapi setiap huruf tetap di baris asalnya. Aturan ini sama untuk enkripsi dan dekripsi. Contoh: LA → GD; GD → LA.</li>
+<li><b>Satu baris:</b> enkripsi geser kedua huruf satu kotak ke kanan; dekripsi geser satu kotak ke kiri. Jika melewati tepi, lanjutkan dari ujung baris yang berlawanan. Contoh: ME jadi IM; IM jadi ME.</li>
+<li><b>Satu kolom:</b> enkripsi geser ke bawah; dekripsi geser ke atas. Jika melewati tepi, lanjutkan dari ujung kolom yang berlawanan. Contoh: SH jadi BP; BP jadi SH.</li>
+<li><b>Bentuk persegi:</b> tukar kolom, tetapi setiap huruf tetap di baris asalnya. Aturan ini sama untuk enkripsi dan dekripsi. Contoh: LA jadi GD; GD jadi LA.</li>
 </ul>
 <p class="field-note">Sesudah dekripsi, X/Q pengisi kadang sulit dibedakan dari huruf asli. Playfair dipakai untuk belajar, bukan untuk melindungi pesan penting.</p>
-<button id="gclose">Tutup</button></dialog>
+<div class="actions"><button id="gclose" type="button">Tutup</button></div></dialog>
 </main>
 <script src="shared.js"></script>
+<script src="fx.js"></script>
 <script>
 /* jawaban disimpan sebagai hash, bukan teks */
 function H(s){let a=0xdeadbeef,b=0x41c6ce57;s='ctc:'+s;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
@@ -90,19 +128,21 @@ const deskNav=$('deskNav');
 const setDeskNav=()=>{deskNav.textContent='Meja Tulis'};
 setDeskNav();
 if(new URLSearchParams(location.search).get('locked')==='meja'){$('gateMessage').hidden=false;$('gateMessage').textContent='Meja Tulis masih terkunci. Selesaikan dulu keenam ruangan dan buka semua gembok.'}
+
+/* ---------- Buku Panduan ---------- */
 const GUIDE_ALPHABET='MISTERABCDFGHKLNOPQUVWXYZ';
 const GUIDE_POSITION={};
 [...GUIDE_ALPHABET].forEach((letter,index)=>GUIDE_POSITION[letter]=[Math.floor(index/5),index%5]);
 const GUIDE_EXAMPLES={
 dec:[
-{from:'IM',to:'ME',rule:'baris',explain:'I dan M ada di baris paling atas. Saat dekripsi, geser ke kiri: I → M. M berada di tepi kiri, jadi lanjut dari tepi kanan: M → E. Hasilnya ME.'},
-{from:'BP',to:'SH',rule:'kolom',explain:'B dan P ada di kolom yang sama. Saat dekripsi, geser ke atas: B → S dan P → H. Hasilnya SH.'},
-{from:'GD',to:'LA',rule:'persegi',explain:'G dan D membentuk sudut persegi. Pertahankan baris masing-masing, lalu tukar kolom: G → L dan D → A. Hasilnya LA.'}
+{from:'IM',to:'ME',rule:'baris',explain:'I dan M ada di baris paling atas. Saat dekripsi, geser ke kiri: I jadi M. M berada di tepi kiri, jadi lanjut dari tepi kanan: M jadi E. Hasilnya ME.'},
+{from:'BP',to:'SH',rule:'kolom',explain:'B dan P ada di kolom yang sama. Saat dekripsi, geser ke atas: B jadi S dan P jadi H. Hasilnya SH.'},
+{from:'GD',to:'LA',rule:'persegi',explain:'G dan D membentuk sudut persegi. Pertahankan baris masing-masing, lalu tukar kolom: G jadi L dan D jadi A. Hasilnya LA.'}
 ],
 enc:[
-{from:'ME',to:'IM',rule:'baris',explain:'M dan E ada di baris paling atas. Saat enkripsi, geser ke kanan: M → I. E berada di tepi kanan, jadi lanjut dari tepi kiri: E → M. Hasilnya IM.'},
-{from:'SH',to:'BP',rule:'kolom',explain:'S dan H ada di kolom yang sama. Saat enkripsi, geser ke bawah: S → B dan H → P. Hasilnya BP.'},
-{from:'LA',to:'GD',rule:'persegi',explain:'L dan A membentuk sudut persegi. Pertahankan baris masing-masing, lalu tukar kolom: L → G dan A → D. Hasilnya GD.'}
+{from:'ME',to:'IM',rule:'baris',explain:'M dan E ada di baris paling atas. Saat enkripsi, geser ke kanan: M jadi I. E berada di tepi kanan, jadi lanjut dari tepi kiri: E jadi M. Hasilnya IM.'},
+{from:'SH',to:'BP',rule:'kolom',explain:'S dan H ada di kolom yang sama. Saat enkripsi, geser ke bawah: S jadi B dan H jadi P. Hasilnya BP.'},
+{from:'LA',to:'GD',rule:'persegi',explain:'L dan A membentuk sudut persegi. Pertahankan baris masing-masing, lalu tukar kolom: L jadi G dan A jadi D. Hasilnya GD.'}
 ]};
 let guideMode='dec',guideStep=0;
 function guidePair(id,value){const e=$(id);e.replaceChildren();[...value].forEach(letter=>{const s=document.createElement('strong');s.textContent=letter;e.appendChild(s)})}
@@ -111,61 +151,89 @@ function renderGuide(){
  const from=[...item.from].map(letter=>GUIDE_POSITION[letter]),to=[...item.to].map(letter=>GUIDE_POSITION[letter]);
  board.replaceChildren();
  [...GUIDE_ALPHABET].forEach((letter,index)=>{const row=Math.floor(index/5),col=index%5,cell=document.createElement('span');cell.textContent=letter;
-  if(from.some(([r,c])=>r===row&&c===col))cell.classList.add('guide-source');
-  if(to.some(([r,c])=>r===row&&c===col))cell.classList.add('guide-result');
-  if(cell.classList.contains('guide-source')&&cell.classList.contains('guide-result'))cell.classList.add('guide-both');
+  if(from.some(([r,c])=>r===row&&c===col))cell.classList.add('on');
+  if(to.some(([r,c])=>r===row&&c===col))cell.classList.add('res');
   board.appendChild(cell);
  });
- $('guideCount').textContent='Contoh '+(guideStep+1)+' dari '+list.length+' · aturan '+item.rule;
+ $('guideCount').textContent='Contoh '+(guideStep+1)+' dari '+list.length+', aturan '+item.rule;
  $('guideFromLabel').textContent=guideMode==='dec'?'Ciphertext':'Teks biasa';
  $('guideToLabel').textContent=guideMode==='dec'?'Hasil dekripsi':'Ciphertext';
  guidePair('guideFrom',item.from);guidePair('guideTo',item.to);
  $('guideExplanation').textContent=item.explain;
  $('guidePrev').disabled=guideStep===0;$('guideNext').disabled=guideStep===list.length-1;
- $('guideProgress').textContent='Hasil pasangan: '+list.slice(0,guideStep+1).map(x=>x.to).join(' · ');
+ $('guideProgress').textContent='Hasil pasangan: '+list.slice(0,guideStep+1).map(x=>x.to).join(' ');
 }
 function setGuideMode(mode){guideMode=mode;guideStep=0;$('guideDec').setAttribute('aria-pressed',String(mode==='dec'));$('guideEnc').setAttribute('aria-pressed',String(mode==='enc'));renderGuide()}
 renderGuide();
 $('guideDec').onclick=()=>setGuideMode('dec');$('guideEnc').onclick=()=>setGuideMode('enc');
 $('guidePrev').onclick=()=>{guideStep=Math.max(0,guideStep-1);renderGuide()};
 $('guideNext').onclick=()=>{guideStep=Math.min(2,guideStep+1);renderGuide()};
+
+/* ---------- enam ruangan ---------- */
 const ROOMS=[
-{t:'Ruang Gelap',d:'Gelap gulita. Di atas meja, selembar kertas terselip di bawah mesin tik yang masih hangat.',c:'GDSNPZ',h:'bbee43f530445',hi:['Pisahkan ciphertext menjadi GD · SN · PZ. Dekripsikan satu pasangan setiap kali.','GD tidak satu baris atau kolom. Gunakan aturan persegi: ambil sudut lain pada baris yang sama.','GD menjadi LA. Terapkan cara yang sama pada SN dan PZ; X terakhir adalah huruf pengisi.'],n:'Lampu menyala. Sebuah gramofon berderak hidup dan suara Pak Misteri berbisik, "Kalau kau mendengar ini, berarti pesanku masih bisa dibaca."'},
-{t:'Ruang Kerja',d:'Di ruang kerja, rak-rak penuh buku menutupi dinding. Satu laci meja terkunci oleh pesan sandi.',c:'DPLQIMABPS',h:'38e6e81eb8fba',hi:['Pecah ciphertext menjadi DP · LQ · IM · AB · PS.','DP dan LQ memakai aturan persegi. IM dan AB satu baris; PS satu kolom. Saat dekripsi, baris bergerak ke kiri dan kolom ke atas.','DP menjadi BU dan LQ menjadi KU. Lanjutkan tiga pasangan lainnya.'],n:'Di dalam buku terselip peta dengan tanda silang merah. Di baliknya ada tulisan: "Ia menyimpan jalan ke rahasia berikutnya."'},
-{t:'Ruang Tersembunyi',d:'Peta menunjuk ke balik dinding. Dari celah bata terdengar detak jam yang jauh lebih cepat.',c:'GQICHY',h:'113be689dace2e',hi:['Pecah ciphertext menjadi GQ · IC · HY.','GQ membentuk persegi, IC membentuk persegi, sedangkan H dan Y membentuk persegi. Tukar kolom masing-masing pasangan.','GQ menjadi KO. Dekripsikan IC dan HY dengan aturan yang sama; X terakhir adalah pengisi.'],n:'Kotak kayu terbuka. Di dalamnya ada catatan berdebu tentang cermin tua yang konon menyimpan pesan di balik pantulannya.'},
-{t:'Ruang Cermin',d:'Cermin tinggi memenuhi dinding. Di permukaannya muncul kata-kata yang tidak terlihat saat kamu membelakangi kaca.',c:'DTFRMO',h:'54040f63ea4ed',hi:['Pecah ciphertext menjadi DT · FR · MO.','DT dan MO membentuk persegi; FR berada di kolom yang sama. Untuk persegi, tukar kolom; untuk kolom, geser ke atas.','DT menjadi CE. Selesaikan FR dan MO, lalu gabungkan hasilnya.'],n:'Pantulan menunjukkan arah kompas yang tersembunyi di bawah bingkai. Jarum kompas bergerak menunjuk ke pintu keluar.'},
-{t:'Ruang Kompas',d:'Jarum kompas bergetar menunjuk ke utara. Tepat di sana ada pintu besi dengan keypad.',c:'QEBABW',h:'3d8114e1043dc',hi:['Pecah ciphertext menjadi QE · BA · BW.','QE dan BW membentuk persegi. BA berada di satu baris, jadi saat dekripsi geser kedua huruf ke kiri.','QE menjadi UT. Dekripsikan BA dan BW untuk melengkapi kata arah.'],n:'Keypad berbunyi. Pintu besi terbuka, tetapi sebuah gembok tua masih menahan pintu terakhir.'},
-{t:'Pintu Keluar',d:'Pesan terakhir terukir di keypad. Jam berhenti berdetak untuk sesaat.',c:'DSCBBS',h:'133f402f178ac8',hi:['Pecah ciphertext menjadi DS · CB · BS.','DS membentuk persegi, CB satu baris, dan BS satu kolom. Gunakan aturan dekripsi untuk tiap pasangan.','DS menjadi BE. Dekripsikan CB dan BS; X terakhir adalah huruf pengisi.'] ,n:'Semua gembok terbuka. Suara Pak Misteri terdengar jelas: "Keluargaku pasti mengira aku hilang. Aku harus memberi tahu mereka bahwa aku aman. Pesannya sudah kutulis; sekarang sandikan di meja tulis."'}];
-let cur=0,hi=0,used=0,t0=0,tick=null,lock=false,got=[];
-const log=(m,c)=>{const p=document.createElement('p');p.textContent=m;if(c)p.className=c;$('log').appendChild(p);$('log').scrollTop=1e9};
+{t:'Ruang Gelap',d:'Gelap gulita. Bau debu dan kertas basah. Satu-satunya yang terlihat adalah kertas yang baru keluar dari mesin tik, masih hangat.',c:'GDSNPZ',h:'bbee43f530445',hi:['Pisahkan ciphertext menjadi GD SN PZ. Dekripsikan satu pasangan setiap kali.','GD tidak satu baris atau kolom. Gunakan aturan persegi: ambil sudut lain pada baris yang sama.','GD menjadi LA. Terapkan cara yang sama pada SN dan PZ; X terakhir adalah huruf pengisi.'],n:'Lampu berkedip, lalu menyala. Di dinding, puluhan poster HILANG bergambar Pak Misteri ditempel bertumpuk. Gramofon di sudut berderak sendiri: "Kalau kau mendengar ini, berarti pesanku masih bisa dibaca."'},
+{t:'Ruang Kerja',d:'Rak buku menutupi dinding sampai langit-langit. Satu laci meja terkunci, dan di permukaannya ada goresan kuku yang membentuk huruf.',c:'DPLQIMABPS',h:'38e6e81eb8fba',hi:['Pecah ciphertext menjadi DP LQ IM AB PS.','DP dan LQ memakai aturan persegi. IM dan AB satu baris; PS satu kolom. Saat dekripsi, baris bergerak ke kiri dan kolom ke atas.','DP menjadi BU dan LQ menjadi KU. Lanjutkan tiga pasangan lainnya.'],n:'Laci terbuka. Di dalamnya ada buku bersampul merah berisi peta rumah. Satu dinding diberi tanda silang dan tulisan gemetar: "Ia menyimpan jalan ke rahasia berikutnya."'},
+{t:'Ruang Tersembunyi',d:'Peta menunjuk ke balik dinding bata. Dari celahnya terdengar detak jam, jauh lebih cepat dari detak jantungmu.',c:'GQICHY',h:'113be689dace2e',hi:['Pecah ciphertext menjadi GQ IC HY.','GQ membentuk persegi, IC membentuk persegi, sedangkan H dan Y membentuk persegi. Tukar kolom masing-masing pasangan.','GQ menjadi KO. Dekripsikan IC dan HY dengan aturan yang sama; X terakhir adalah pengisi.'],n:'Kotak kayu terbuka. Di dalamnya ada catatan berdebu tentang cermin tua yang konon menyimpan pesan di balik pantulannya.'},
+{t:'Ruang Cermin',d:'Cermin tinggi memenuhi dinding. Kata-kata muncul di kaca, tetapi hanya ketika kamu membelakanginya.',c:'DTFRMO',h:'54040f63ea4ed',hi:['Pecah ciphertext menjadi DT FR MO.','DT dan MO membentuk persegi; FR berada di kolom yang sama. Untuk persegi, tukar kolom; untuk kolom, geser ke atas.','DT menjadi CE. Selesaikan FR dan MO, lalu gabungkan hasilnya.'],n:'Sekilas, di pantulan cermin, ada seseorang berdiri di belakangmu. Saat kamu menoleh, tidak ada siapa-siapa. Hanya kompas yang tersembunyi di bawah bingkai.'},
+{t:'Ruang Kompas',d:'Jarum kompas bergetar menunjuk satu arah. Tepat di sana ada pintu besi dengan keypad berkarat.',c:'QEBABW',h:'3d8114e1043dc',hi:['Pecah ciphertext menjadi QE BA BW.','QE dan BW membentuk persegi. BA berada di satu baris, jadi saat dekripsi geser kedua huruf ke kiri.','QE menjadi UT. Dekripsikan BA dan BW untuk melengkapi kata arah.'],n:'Keypad berbunyi dan pintu besi terbuka. Gembok tua masih menahan pintu terakhir, dan detak jam makin keras.'},
+{t:'Pintu Keluar',d:'Pesan terakhir terukir di keypad. Jam di dinding berhenti berdetak.',c:'DSCBBS',h:'133f402f178ac8',hi:['Pecah ciphertext menjadi DS CB BS.','DS membentuk persegi, CB satu baris, dan BS satu kolom. Gunakan aturan dekripsi untuk tiap pasangan.','DS menjadi BE. Dekripsikan CB dan BS; X terakhir adalah huruf pengisi.'],n:'Semua gembok terbuka. Suara Pak Misteri terdengar jelas dari balik dinding: "Keluargaku pasti mengira aku sudah tiada. Aku harus memberi tahu mereka bahwa aku aman. Pesannya sudah kutulis; sekarang sandikan di Meja Tulis."'}];
+let cur=0,hi=0,used=0,t0=0,tick=null,lock=false,got=[],tiles=[];
 const secs=()=>Math.floor((Date.now()-t0)/1000);
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-const clock=()=>{const s=secs();return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function progress(active){$('prog').innerHTML=Array.from({length:ROOMS.length},(_,i)=>'<i class="lk '+(i<active?'done':i===active?'now':'')+'"></i>').join('');$('prog').setAttribute('aria-valuenow',active);$('prog').setAttribute('aria-valuetext',active+' dari '+ROOMS.length+' pesan')}
-function load(){hi=0;lock=false;const r=ROOMS[cur];$('ct').textContent=r.c;$('rt').textContent='Ruangan '+(cur+1)+': '+r.t;$('ans').value='';$('fb').textContent='';$('hb').textContent='';hintUI();progress(cur);
-log(r.t+': '+r.d);$('ans').focus()}
-function begin(){cur=0;used=0;got=[];t0=Date.now();clearInterval(tick);tick=setInterval(()=>$('timer').textContent='Waktu '+clock(),1000);
-try{sessionStorage.removeItem('pf-game-result');sessionStorage.removeItem('pf-desk-unlocked');sessionStorage.removeItem('pf-letter-attempt')}catch(e){}setDeskNav();
-$('intro').hidden=true;$('game').hidden=false;$('log').innerHTML='';mx('gm',KEY);load()}
+const clock=()=>{const s=t0?secs():0;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const log=(m,c)=>{const box=$('log'),p=document.createElement('p'),t=document.createElement('time'),body=document.createElement('span');
+ if(c)p.className=c;t.textContent=clock();p.append(t,body);box.appendChild(p);FX.type(body,m,{speed:12,sound:false,onStep:()=>box.scrollTop=1e9})};
+const LOCK='<svg viewBox="0 0 24 30" aria-hidden="true"><path class="sh" d="M7 14V9a5 5 0 0 1 10 0v5"/><rect x="3" y="14" width="18" height="14" rx="2"/><circle cx="12" cy="21" r="1.7"/></svg>';
+function progress(active){const p=$('prog');if(!p.children.length)p.innerHTML=ROOMS.map(()=>'<span class="lk">'+LOCK+'</span>').join('');
+ [...p.children].forEach((e,i)=>e.className='lk '+(i<active?'done':i===active?'now':''));
+ p.setAttribute('aria-valuenow',active);p.setAttribute('aria-valuetext',active+' dari '+ROOMS.length+' gembok terbuka')}
+function load(){hi=0;lock=false;const r=ROOMS[cur];
+ tiles=FX.pairs($('ct'),r.c,$('gm'),{label:'Pasangan ciphertext'});FX.mark($('gm'),[]);
+ $('stamp').hidden=true;$('note').classList.remove('solved');$('rk').textContent='Ruangan '+(cur+1)+' dari '+ROOMS.length;$('rt').textContent=r.t;
+ $('rd').classList.remove('after');FX.type($('rd'),r.d,{speed:20});
+ $('controls').hidden=false;$('after').hidden=true;$('ans').disabled=false;$('ans').value='';$('fb').className='err';$('fb').textContent='';$('hb').textContent='';hintUI();progress(cur);
+ log('Masuk ke '+r.t+'.');$('ans').focus({preventScroll:true})}
+function begin(){cur=0;used=0;got=[];t0=Date.now();clearInterval(tick);$('timer').textContent='00:00';
+ tick=setInterval(()=>{$('timer').textContent=clock();FX.sound.tick()},1000);
+ try{sessionStorage.removeItem('pf-game-result');sessionStorage.removeItem('pf-desk-unlocked');sessionStorage.removeItem('pf-letter-attempt')}catch(e){}setDeskNav();
+ FX.curtain('Ruangan 1 dari '+ROOMS.length,ROOMS[0].t,()=>{$('intro').hidden=true;$('game').hidden=false;$('log').innerHTML='';$('prog').innerHTML='';mx('gm',KEY);scrollTo(0,0);load()})}
 const gd=$('gd');let seen=0,pend=0;
-const openG=()=>{$('gclose').textContent=pend?'Mengerti, mulai misi':'Tutup';gd.showModal()};
+const openG=()=>{$('gclose').textContent=pend?'Mengerti, masuk ke rumah':'Tutup';gd.showModal()};
 $('start').onclick=()=>{if(seen)begin();else{seen=1;pend=1;openG()}};
 $('pbtn').onclick=$('pb0').onclick=$('pb2').onclick=openG;
 $('gclose').onclick=()=>gd.close();
 gd.addEventListener('close',()=>{if(pend){pend=0;begin()}});
 gd.addEventListener('click',e=>{if(e.target===gd)gd.close()});
 if(new URLSearchParams(location.search).get('guide')==='1')openG();
-function sendToDesk(){clearInterval(tick);const result={code:got.map(x=>x[0]).join(''),startedAt:t0,hints:used};try{sessionStorage.setItem('pf-game-result',JSON.stringify(result));sessionStorage.setItem('pf-desk-unlocked','1')}catch(e){}setDeskNav();location.href='kirim.html?challenge=1'}
+function sendToDesk(){clearInterval(tick);const result={code:got.map(x=>x[0]).join(''),startedAt:t0,hints:used};try{sessionStorage.setItem('pf-game-result',JSON.stringify(result));sessionStorage.setItem('pf-desk-unlocked','1')}catch(e){}setDeskNav();
+ FX.curtain('Semua gembok terbuka','Meja Tulis',()=>{location.href='kirim.html?challenge=1'})}
+async function solved(r){
+ const plain=KEY.decrypt(r.c);
+ FX.sound.unlock();FX.mark($('gm'),[]);
+ $('ct').querySelectorAll('button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed','false')});
+ await FX.scramble(tiles,[...plain]);
+ tiles.forEach((s,i)=>{if(plain[i]==='X'&&(i===plain.length-1||plain[i-1]===plain[i+1]))s.classList.add('filler')});
+ $('stamp').hidden=false;$('note').classList.add('solved');FX.sound.unlock();progress(cur+1);
+ log(r.t+' terbuka dengan kata '+clean(plain)+'.','ok');
+ const last=cur===ROOMS.length-1;
+ $('controls').hidden=true;$('after').hidden=false;$('next').textContent=last?'Buka Meja Tulis':'Masuk ke ruangan berikutnya';$('next').focus({preventScroll:true});
+ $('rd').classList.add('after');FX.type($('rd'),r.n,{speed:20});
+}
+$('next').onclick=()=>{if(cur<ROOMS.length-1){const n=ROOMS[cur+1];FX.curtain('Ruangan '+(cur+2)+' dari '+ROOMS.length,n.t,()=>{cur++;load()})}else sendToDesk()};
 function submit(){if(lock)return;const a=norm($('ans').value),f=$('fb'),r=ROOMS[cur];
-if(!a){f.className='err';f.textContent='Jawaban kosong. Dekripsikan pesan dulu.';return}
-if(H(a)===r.h||H(a.replace(/X$/,''))===r.h){f.className='err ok';f.textContent='Gembok terbuka.';lock=true;got.push(a.replace(/X$/,''));
-log(r.n,'ok');if(cur<ROOMS.length-1)setTimeout(()=>{cur++;load()},900);else setTimeout(sendToDesk,900)}
-else{f.className='err';f.textContent='Gembok tidak terbuka. "'+a+'" bukan jawabannya. Cek lagi grid sandi dan aturannya.'}}
+ if(!a){f.className='err';f.textContent='Jawaban masih kosong. Dekripsikan pesan di kertas dulu.';FX.hurt($('ans'));return}
+ if(H(a)===r.h||H(a.replace(/X$/,''))===r.h){f.className='err ok';f.textContent='Gembok terbuka.';lock=true;$('ans').disabled=true;got.push(a.replace(/X$/,''));solved(r)}
+ else{f.className='err';f.textContent='Gembok tidak terbuka. "'+a+'" bukan jawabannya. Cek lagi grid sandi dan aturannya.';FX.hurt($('ans'))}}
 $('sub').onclick=submit;$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+FX.keysFrom($('ans'),$('gm'));
 const currentHints=()=>ROOMS[cur].hi;
 function hintUI(){$('hint').textContent='Petunjuk langkah ('+(Math.max(0,currentHints().length-hi))+')'}
-function giveHint(){const hints=currentHints();const m=hi<hints.length?'Langkah '+(hi+1)+' dari '+hints.length+': '+hints[hi]:'Petunjuk langkah habis. Buka Buku Panduan untuk melihat aturan umum.';if(hi<hints.length){hi++;used++}$('hb').textContent=m;log(m,'amb');hintUI()}
+function giveHint(){const hints=currentHints();const m=hi<hints.length?'Langkah '+(hi+1)+' dari '+hints.length+': '+hints[hi]:'Petunjuk langkah habis. Buka Buku Panduan untuk melihat aturan umum.';if(hi<hints.length){hi++;used++}FX.type($('hb'),m,{speed:14});log(m,'amb');hintUI()}
 $('hint').onclick=giveHint;
+
+/* mesin tik di prolog mengetik sendiri setelah lampu menyala */
+const machineText=$('machine').textContent;
+if(!FX.reduce())$('machine').textContent='';
+setTimeout(()=>{if(!$('intro').hidden)FX.type($('machine'),machineText,{speed:38})},FX.reduce()?0:1500);
 </script>
 </body>
 </html>

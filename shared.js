@@ -18,7 +18,13 @@ const fillerX=s[i]==='X'&&i>0&&i<s.length-1&&s[i-1]===s[i+1];
 const fillerQ=s[i]==='Q'&&i>0&&i<s.length-1&&s[i-1]==='X'&&s[i+1]==='X';
 if(!fillerX&&!fillerQ)o+=s[i]}
 if(o.endsWith('X'))o=o.slice(0,-1);else if(o.endsWith('Q')&&o[o.length-2]==='X')o=o.slice(0,-1);return o};
-function mx(id,pf){const e=$(id);e.innerHTML='';if(!pf)return;pf.m.forEach(r=>r.forEach(h=>{const s=document.createElement('span');s.textContent=h;e.appendChild(s)}))}
+/* papan sandi: tombol mesin tik; hanya tombol yang berubah yang dianimasikan */
+function mx(id,pf){const e=$(id);if(!pf){e.innerHTML='';return}
+const L=pf.m.flat(),keep=e.children.length===25;
+L.forEach((h,i)=>{let s=keep?e.children[i]:document.createElement('span');
+if(!keep){s.style.setProperty('--i',i);s.classList.add('flip');e.appendChild(s)}
+else if(s.textContent!==h){s.style.setProperty('--i',0);s.classList.remove('flip');void s.offsetWidth;s.classList.add('flip')}
+s.textContent=h;s.dataset.l=h})}
 function copy(t,btn){const done=()=>{const o=btn.textContent;btn.textContent='Tersalin';setTimeout(()=>btn.textContent=o,1200)};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,()=>fb(t,done));else fb(t,done)}
 function fb(t,done){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}

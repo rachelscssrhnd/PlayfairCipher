@@ -4,45 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kotak Pos - Rumah di Jalan Misteri</title>
+<meta name="theme-color" content="#0a100e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="boot">
 <main>
-<nav><a href="index.html">Ruang Rahasia</a><a href="kirim.html">Meja Tulis</a><a href="terima.html" class="on" aria-current="page">Kotak Pos</a></nav>
-<header><h1>Kotak Pos</h1>
-<p class="sub">Checker cerita: apakah penerima berhasil membaca ciphertext-mu?</p></header>
+<nav><a href="index.html">Ruang Rahasia</a><a href="kirim.html">Meja Tulis</a><a href="terima.html" class="on" aria-current="page">Kotak Pos</a><a href="index.html?guide=1">Buku Panduan</a></nav>
+<header class="page-head"><h1 class="title">Kotak Pos</h1>
+<p class="lede">Apakah keluarga Pak Misteri bisa membaca ciphertext-mu?</p></header>
 
-<section style="margin-top:30px">
-<div class="paper" id="waiting" hidden>
+<section>
+<div class="door" id="waiting" hidden>
+<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M3 12h18v15H3zM3 12l9 7 9-7M6 12V5h12v7"/></svg>
 <h2>Kotak Pos masih menunggu surat</h2>
-<p>Selesaikan semua ruangan, hitung ciphertext pesan Pak Misteri di <a href="kirim.html">Meja Tulis</a>, lalu masukkan hasilnya ke sini untuk mendapat balasan penerima.</p>
+<p>Belum ada surat di dalamnya. Selesaikan semua ruangan, hitung ciphertext pesan Pak Misteri di Meja Tulis, lalu masukkan hasilnya ke sini untuk mendapat balasan penerima.</p>
+<a class="button-link" href="kirim.html">Buka Meja Tulis</a>
 </div>
-<div class="paper" id="failure" hidden>
+
+<div class="paper letter" id="failure" hidden>
 <h2>Balasan dari seberang</h2>
 <div class="story-card"><p id="failureLetter"></p></div>
-<label>Ciphertext yang kamu kirim</label><div class="out" id="failedCipher"></div>
+<label>Ciphertext yang kamu kirim</label><div class="pairs" id="failedCipher"></div>
 <p>Suratnya sampai, tetapi belum bisa dibaca. Kembali ke Meja Tulis dan cek lagi cara mengubah setiap pasangan.</p>
-<a class="button-link" href="kirim.html?retry=1">Coba hitung lagi</a>
+<a class="button-link" href="kirim.html?retry=1">Hitung ulang di Meja Tulis</a>
 </div>
-<div class="paper" id="success" hidden>
+
+<div class="reply" id="success" hidden>
+<div class="paper letter">
 <h2>Balasan dari seberang</h2>
 <div class="story-card"><p id="successLetter"></p></div>
-<label>Ciphertext yang berhasil dipecahkan</label><div class="out" id="successCipher"></div>
-<div id="gameResult" hidden>
-<p>Kode keluar rumah: <b class="xc" id="xc"></b></p>
-<p>Waktu permainan: <b id="wt"></b>. Petunjuk langkah dipakai: <b id="wh"></b>.</p>
+<label>Ciphertext yang berhasil dipecahkan</label><div class="pairs" id="successCipher"></div>
+<div id="gameResult" class="exit" hidden>
+<p>Kode keluar rumah</p>
+<div class="xc" id="xc"></div>
+<p>Waktu permainan <b id="wt"></b>. Petunjuk langkah dipakai: <b id="wh"></b>.</p>
 <p class="best" id="wb"></p>
 </div>
 <p>Pak Misteri mendengar balasan itu dari ujung lorong. Semua pesan rumah kini terbaca.</p>
 <a class="button-link" href="index.html">Kembali ke Ruang Rahasia</a>
 </div>
+<figure class="poster paper" aria-label="Poster orang hilang Pak Misteri, kini dicap aman">
+<i class="tape" aria-hidden="true"></i><i class="tape r" aria-hidden="true"></i>
+<p class="poster-head">Hilang</p>
+<div class="poster-photo"><svg viewBox="0 0 200 240" aria-hidden="true"><defs><radialGradient id="ph" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#77736a"/><stop offset="1" stop-color="#1b1c18"/></radialGradient></defs><rect width="200" height="240" fill="url(#ph)"/><path d="M100 46c-24 0-40 19-40 44 0 21 11 38 25 45v13c-30 5-58 20-66 50l-4 42h170l-4-42c-8-30-36-45-66-50v-13c14-7 25-24 25-45 0-25-16-44-40-44z" fill="#0d0e0b" opacity=".92"/></svg></div>
+<figcaption><b>Pak Misteri</b><span>Terakhir terlihat di Jalan Misteri No. 13.</span></figcaption>
+<p class="found" id="foundStamp" hidden>Aman<small>kabar sudah diterima keluarga</small></p>
+</figure>
+</div>
 </section>
 </main>
 <script src="shared.js"></script>
+<script src="fx.js"></script>
 <script>
 let attempt=null;
 try{attempt=JSON.parse(sessionStorage.getItem('pf-letter-attempt')||'null')}catch(e){}
 const requested=new URLSearchParams(location.search).get('check')==='1';
+const later=ms=>FX.reduce()?0:ms;
 if(!requested||!attempt){$('waiting').hidden=false}
 else{
   let expected='',validKey=false;
@@ -50,20 +70,25 @@ else{
   const success=validKey&&norm(attempt.cipher)===expected;
   if(success){
     $('success').hidden=false;
-    $('successCipher').textContent=norm(attempt.cipher);
-    $('successLetter').textContent='Kami berhasil memecahkan kodemu. Pesanmu berbunyi “AKU AMAN”. Terima kasih sudah memberi kabar; kami menunggumu pulang.';
+    FX.pairs($('successCipher'),norm(attempt.cipher));
+    setTimeout(()=>FX.type($('successLetter'),'Kami berhasil memecahkan kodemu. Pesanmu berbunyi “AKU AMAN”. Terima kasih sudah memberi kabar; kami menunggumu pulang.',{speed:28})
+      .then(()=>{$('foundStamp').hidden=false;FX.sound.unlock()}),later(1100));
     if(attempt.gameResult){
       const elapsed=Math.floor((Date.now()-attempt.gameResult.startedAt)/1000);
       const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-      $('gameResult').hidden=false;$('xc').textContent=attempt.gameResult.code;$('wt').textContent=fmt(elapsed);$('wh').textContent=attempt.gameResult.hints;
+      $('gameResult').hidden=false;$('wt').textContent=fmt(elapsed);$('wh').textContent=attempt.gameResult.hints;
+      const code=[...attempt.gameResult.code],sp=code.map(()=>document.createElement('span'));$('xc').replaceChildren(...sp);
+      $('xc').setAttribute('aria-label','Kode '+code.join(' '));sp.forEach(s=>{s.setAttribute('aria-hidden','true');s.textContent='?'});
+      setTimeout(()=>FX.scramble(sp,code,{dur:1300,stagger:160}),later(1600));
       let best=null;try{best=+localStorage.getItem('pf-best')||null}catch(e){}
       const isBest=!best||elapsed<best;if(isBest){try{localStorage.setItem('pf-best',elapsed)}catch(e){}best=elapsed}
       $('wb').textContent=(isBest?'Rekor baru! ':'')+'Waktu terbaik di perangkat ini: '+fmt(best);
     }
   }else{
     $('failure').hidden=false;
-    $('failedCipher').textContent=norm(attempt.cipher)||'(kosong)';
-    $('failureLetter').textContent='Aku sudah menerima sandimu, tetapi belum berhasil memecahkan kodemu. Mungkin ada pasangan huruf yang tertukar. Bisakah kamu memeriksanya lalu mengirim lagi?';
+    const c=norm(attempt.cipher);if(c)FX.pairs($('failedCipher'),c);else $('failedCipher').textContent='(kosong)';
+    setTimeout(()=>FX.type($('failureLetter'),'Aku sudah menerima sandimu, tetapi belum berhasil memecahkan kodemu. Mungkin ada pasangan huruf yang tertukar. Bisakah kamu memeriksanya lalu mengirim lagi?',{speed:28}),later(1100));
+    setTimeout(()=>FX.hurt(),later(900));
   }
 }
 </script>

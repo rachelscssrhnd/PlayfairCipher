@@ -4,65 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meja Tulis - Rumah di Jalan Misteri</title>
+<meta name="theme-color" content="#0a100e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="boot">
 <main>
 <nav><a href="index.html">Ruang Rahasia</a><a href="kirim.html" class="on" aria-current="page">Meja Tulis</a><a href="terima.html">Kotak Pos</a><a href="index.html?guide=1">Buku Panduan</a></nav>
-<header><h1>Meja Tulis</h1>
-<p class="sub">Susun grid dan hitung sendiri sandi untuk pesan Pak Misteri.</p></header>
+<header class="page-head"><h1 class="title">Meja Tulis</h1>
+<p class="lede">Susun grid dan hitung sendiri sandi untuk pesan Pak Misteri.</p></header>
 
-<section id="kirim" style="margin-top:30px">
-<div class="paper" id="locked" hidden>
+<section id="kirim">
+<div class="door" id="locked" hidden>
+<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M7 14V9a5 5 0 0 1 10 0v5"/><rect x="3" y="14" width="18" height="14" rx="2"/><path d="M12 19v4"/></svg>
 <h2>Meja Tulis masih terkunci</h2>
-<p>Selesaikan keenam ruangan dan buka semua gembok di <a href="index.html">Ruang Rahasia</a> untuk menemukan pesan Pak Misteri.</p>
+<p>Laci meja ini dirantai. Selesaikan keenam ruangan dan buka semua gembok di Ruang Rahasia untuk menemukan pesan Pak Misteri.</p>
+<a class="button-link" href="index.html">Kembali ke Ruang Rahasia</a>
 </div>
-<div class="paper" id="challenge" hidden>
+<div class="paper sheet" id="challenge" hidden>
 <h2>Pesan untuk keluarga Pak Misteri</h2>
 <div class="story-card"><p id="mission">Semua gembok rumah telah terbuka. Pak Misteri meminta bantuanmu mengirim kabar kepada keluarganya.</p></div>
 <label for="sp">Pesan yang dititipkan Pak Misteri</label>
-<textarea id="sp" readonly spellcheck="false">AKU AMAN</textarea>
+<textarea id="sp" class="message" rows="1" readonly spellcheck="false">AKU AMAN</textarea>
 <p class="field-note">Pesan ini berisi 7 huruf. Karena jumlahnya ganjil, tambahkan X di ujung pasangan saat menghitungnya.</p>
+<div class="workbench">
+<div>
 <label for="sk">Kata kunci untuk grid pilihanmu</label>
-<input id="sk" placeholder="Contoh: RAHASIA" autocomplete="off" spellcheck="false">
+<input id="sk" placeholder="Contoh: RAHASIA" autocomplete="off" spellcheck="false" autocapitalize="characters">
 <p class="field-note">Huruf kunci berulang dihapus. Sisanya diisi alfabet; I dan J berbagi satu kotak.</p>
-<div class="mx" id="sm" aria-label="Grid Playfair pilihanmu"></div>
-<label>Pasangan teks biasa</label><div class="out" id="sd">Masukkan kata kunci untuk melihat pasangan pesan.</div>
+<label id="sdl">Pasangan teks biasa</label>
+<div class="pairs empty" id="sd" role="group" aria-labelledby="sdl">Masukkan kata kunci untuk melihat pasangan pesan.</div>
+<p class="field-note">Ketuk satu pasangan untuk menandai hurufnya di papan.</p>
+</div>
+<div class="board">
+<p class="board-k">Papan sandi pilihanmu<span>Muncul saat kamu mengetik kunci</span></p>
+<div class="keys" id="sm" aria-label="Grid Playfair pilihanmu"></div>
+</div>
+</div>
 <label for="answerCipher">Ciphertext hasil hitunganmu</label>
-<input id="answerCipher" autocomplete="off" spellcheck="false" placeholder="Ketik ciphertext tanpa spasi">
+<input id="answerCipher" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Ketik ciphertext tanpa spasi">
 <p class="field-note">Meja Tulis dipakai untuk menghitung dan menyiapkan sandi. Masukkan hasilmu ke Kotak Pos; di sana balasan penerima akan memberi tahu apakah pesan berhasil dibaca.</p>
-<button id="sendToPostbox">Masukkan ke Kotak Pos</button><button id="hint" class="alt">Petunjuk langkah (3)</button>
+<div class="actions"><button id="sendToPostbox" type="button">Masukkan ke Kotak Pos</button><button id="hint" class="alt" type="button">Petunjuk langkah (3)</button></div>
 <div class="hintbox" id="hintbox" aria-live="polite"></div><div class="err" id="feedback" role="status"></div>
 </div>
 </section>
 </main>
 <script src="shared.js"></script>
+<script src="fx.js"></script>
 <script>
 let pf=null,gameResult=null,unlocked=false;
 try{gameResult=JSON.parse(sessionStorage.getItem('pf-game-result')||'null');unlocked=sessionStorage.getItem('pf-desk-unlocked')==='1'}catch(e){}
-if(unlocked){$('challenge').hidden=false;if(gameResult)$('mission').textContent='Kau berhasil membuka semua ruangan. Pak Misteri perlu memberi kabar kepada keluarganya bahwa ia aman. Pilih kunci, susun grid, lalu hitung ciphertext-nya.'}
+if(unlocked){$('challenge').hidden=false;
+ const story=gameResult?'Kau berhasil membuka semua ruangan. Pak Misteri perlu memberi kabar kepada keluarganya bahwa ia aman. Pilih kunci, susun grid, lalu hitung ciphertext-nya.':$('mission').textContent;
+ setTimeout(()=>FX.type($('mission'),story,{speed:22}),FX.reduce()?0:1300)}
 else $('locked').hidden=false;
-function prepareView(){if(!pf){$('sd').textContent='Masukkan kata kunci untuk melihat pasangan pesan.';return}const p=pf.prepare($('sp').value);$('sd').textContent=p?p.match(/../g).join(' · '):'Pesan tidak berisi huruf.'}
+function prepareView(){const sd=$('sd');
+ if(!pf){sd.replaceChildren();sd.classList.add('empty');sd.textContent='Masukkan kata kunci untuk melihat pasangan pesan.';return}
+ const p=pf.prepare($('sp').value);if(!p){sd.classList.add('empty');sd.textContent='Pesan tidak berisi huruf.';return}
+ if(!sd.querySelector('.pr')){sd.classList.remove('empty');FX.pairs(sd,p,$('sm'),{label:'Pasangan teks biasa'})}
+ const on=sd.querySelector('.pr[aria-pressed=true]');FX.mark($('sm'),on?[...on.textContent]:[])}
 function updateKey(){if(!norm($('sk').value)){pf=null;mx('sm');$('feedback').textContent='';prepareView();return false}try{pf=new PF($('sk').value);mx('sm',pf);$('feedback').textContent='';prepareView();return true}catch(e){pf=null;mx('sm');$('feedback').textContent=e.message;prepareView();return false}}
 $('sk').addEventListener('input',updateKey);
+FX.keysFrom($('answerCipher'),$('sm'));
 if(unlocked){
   let retry=null;
   if(new URLSearchParams(location.search).get('retry')==='1'){try{retry=JSON.parse(sessionStorage.getItem('pf-letter-attempt')||'null')}catch(e){}}
   if(retry){$('sk').value=retry.key||'';$('answerCipher').value=retry.cipher||''}
   updateKey();
 }
-const hints=[()=>{const p=pf&&pf.prepare($('sp').value);return p?'Pasangan pesan: '+p.match(/../g).join(' · ')+'. Kerjakan tiap pasangan satu per satu.':'Masukkan kata kunci dulu agar grid dan pasangan terlihat.'},()=> 'Satu baris: enkripsi geser ke kanan. Satu kolom: enkripsi geser ke bawah. Selain itu tukar kolom pada persegi.',()=> 'Kotak Pos yang memeriksa hasilmu. Jika balasannya bilang belum bisa membaca, kembali ke sini dan periksa pasangan yang keliru.'];
+const hints=[()=>{const p=pf&&pf.prepare($('sp').value);return p?'Pasangan pesan: '+p.match(/../g).join(' ')+'. Kerjakan tiap pasangan satu per satu.':'Masukkan kata kunci dulu agar grid dan pasangan terlihat.'},()=> 'Satu baris: enkripsi geser ke kanan. Satu kolom: enkripsi geser ke bawah. Selain itu tukar kolom pada persegi.',()=> 'Kotak Pos yang memeriksa hasilmu. Jika balasannya bilang belum bisa membaca, kembali ke sini dan periksa pasangan yang keliru.'];
 let hint=0;
-function showHint(){const message=hint<hints.length?'Langkah '+(hint+1)+' dari '+hints.length+': '+hints[hint](): 'Petunjuk habis. Buka Buku Panduan untuk melihat contoh visual.';if(hint<hints.length)hint++;$('hintbox').textContent=message;$('hint').textContent='Petunjuk langkah ('+(hints.length-hint)+')'}
+function showHint(){const message=hint<hints.length?'Langkah '+(hint+1)+' dari '+hints.length+': '+hints[hint](): 'Petunjuk habis. Buka Buku Panduan untuk melihat contoh visual.';if(hint<hints.length)hint++;FX.type($('hintbox'),message,{speed:14});$('hint').textContent='Petunjuk langkah ('+(hints.length-hint)+')'}
 $('hint').onclick=showHint;
 $('sendToPostbox').onclick=()=>{
-  if(!unlocked){$('feedback').textContent='Selesaikan semua ruangan untuk membuka Meja Tulis.';return}
-  if(!updateKey()){$('feedback').textContent='Pilih kata kunci untuk menyusun grid.';return}
+  const fail=(m,el)=>{$('feedback').textContent=m;FX.hurt(el)};
+  if(!unlocked){fail('Selesaikan semua ruangan untuk membuka Meja Tulis.');return}
+  if(!updateKey()){fail('Pilih kata kunci untuk menyusun grid.',$('sk'));return}
   const cipher=$('answerCipher').value.trim();
-  if(!norm(cipher)){$('feedback').textContent='Hitung ciphertext lalu masukkan hasilnya dulu.';return}
+  if(!norm(cipher)){fail('Hitung ciphertext lalu masukkan hasilnya dulu.',$('answerCipher'));return}
   const attempt={key:$('sk').value,plain:$('sp').value,cipher,gameResult};
   try{sessionStorage.setItem('pf-letter-attempt',JSON.stringify(attempt))}catch(e){$('feedback').textContent='Browser tidak dapat menyimpan surat. Coba buka permainan di browser biasa.';return}
-  location.href='terima.html?check=1';
+  FX.curtain('Surat untuk keluarga Pak Misteri','Disegel dan dikirim',()=>{location.href='terima.html?check=1'});
 };
 </script>
 </body>
